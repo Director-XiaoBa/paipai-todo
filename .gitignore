@@ -22,3 +22,8 @@ server/prisma/migrations/
 
 # 调试日志
 client/debug.log
+
+# 构建产物（各种dist目录）
+dist*/
+server/dist*/
+*.bak
