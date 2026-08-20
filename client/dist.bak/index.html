@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/paipai-todo/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+    <title>派派待办清单</title>
+    <script type="module" crossorigin src="/paipai-todo/assets/index-Cvm4QzLB.js"></script>
+    <link rel="stylesheet" crossorigin href="/paipai-todo/assets/index-Bj0uuoQI.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+    // 语录管理弹窗（右面板铅笔图标触发）
+    window.__showQM = false;
+    setInterval(() => {
+      if (window.__showQM) {
+        window.__showQM = false;
+        if (document.getElementById('qm-modal')) return;
+        const overlay = document.createElement('div');
+        overlay.id = 'qm-modal';
+        overlay.className = 'fixed inset-0 z-[999] flex items-center justify-center bg-black/30';
+        overlay.onclick = function(e) { if (e.target === overlay) overlay.remove(); };
+        fetch('/paipai-todo/api/quotes/all', { headers: { 'Authorization': 'Bearer ' + (JSON.parse(localStorage.getItem('auth') || '{}')?.accessToken || '') } })
+          .then(r => r.json()).then(d => {
+            const quotes = d.data || [];
+            overlay.innerHTML = '<div class="bg-white rounded-[14px] w-[560px] max-h-[80vh] flex flex-col" style="box-shadow:0 8px 32px rgba(0,0,0,0.12)">' +
+              '<div class="flex items-center justify-between px-[20px] pt-[16px] pb-[8px] shrink-0">' +
+              '<div class="flex items-center gap-[8px]"><h2 class="text-[16px] font-bold" style="color:var(--color-text-primary)">语录管理</h2><span class="text-[12px]" style="color:var(--color-text-muted)">共 ' + quotes.length + ' 条</span></div>' +
+              '<button onclick="document.getElementById(\'qm-modal\').remove()" class="w-[28px] h-[28px] flex items-center justify-center rounded-full hover:bg-[#f5f5f5]">✕</button></div>' +
+              '<div class="mx-[20px] border-t border-[#eee]"></div>' +
+              '<div class="flex-1 overflow-y-auto px-[20px] py-[12px]">' +
+              (quotes.length === 0 ? '<div class="flex items-center justify-center h-[200px] text-[14px]" style="color:var(--color-text-muted)">暂无语录</div>' :
+              quotes.map((q,i) => '<div class="flex items-start gap-[10px] px-[12px] py-[10px] rounded-[10px] mb-[6px] ' + (q.enabled ? 'bg-[#f8f9ff]' : 'bg-[#f5f5f5] opacity-60') + '">' +
+                '<span class="text-[12px]" style="color:var(--color-text-muted);width:24px;flex-shrink:0;margin-top:2px">' + q.id + '</span>' +
+                '<div class="flex-1 min-w-0"><p class="text-[13px] leading-relaxed" style="color:var(--color-text-primary)">' + q.text + '</p>' +
+                (q.author ? '<div class="flex items-center gap-[10px] mt-[4px]"><span class="text-[11px]" style="color:var(--color-text-muted)">— ' + q.author + '</span></div>' : '') +
+                '</div></div>').join('')) +
+              '</div></div>';
+            document.body.appendChild(overlay);
+          }).catch(() => { overlay.remove(); alert('加载语录失败'); });
+      }
+    }, 500);
+    </script>
+    </body>
+</html>

@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  /* Primary Brand */
+  --color-primary: #4b7bf5;
+  --color-primary-light: #eef2ff;
+  --color-primary-bg: #f5f7ff;
+
+  /* Background */
+  --color-bg-page: #f9fbfe;
+  --color-bg-sidebar: #f9fbfc;
+  --color-bg-right: #f0f1f8;
+  --color-bg-white: #ffffff;
+
+  /* Text */
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-muted: #888888;
+  --color-text-placeholder: #bbbbbb;
+  --color-text-disabled: #999999;
+
+  /* Border */
+  --color-border: #e8eaf0;
+  --color-border-light: #eeeeee;
+  --color-divider: #f0f0f0;
+
+  /* Category Colors */
+  --color-study-bg: #ffefef;
+  --color-study-text: #e53e3e;
+  --color-study-icon: #ff7070;
+  --color-work-bg: #fff7e5;
+  --color-work-text: #e67e22;
+  --color-work-icon: #ff9f43;
+  --color-game-bg: #efeffc;
+  --color-game-text: #5555d4;
+  --color-game-icon: #7b7bf5;
+
+  /* Priority Colors */
+  --color-priority-high: #ff4757;
+  --color-priority-mid: #ff9f43;
+  --color-priority-low: #2ecc71;
+
+  /* Stats card gradient */
+  --color-night-card-start: #dde2fb;
+  --color-night-card-end: #eaedff;
+
+  /* Shadow */
+  --shadow-card: 0 4px 10px rgba(46, 61, 140, 0.20), 0 1px 2px rgba(46, 61, 140, 0.10);
+  --shadow-right-card: 0 4px 10px rgba(46, 61, 140, 0.20), 0 1px 2px rgba(46, 61, 140, 0.10);
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+}
+
+/* 极细滚动条 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}

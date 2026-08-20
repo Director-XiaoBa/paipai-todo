@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  username     String     @unique @db.VarChar(50)
+  passwordHash String     @db.VarChar(60)
+  isAdmin      Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+
+  tasks      Task[]
+  categories Category[]
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  name      String   @db.VarChar(50)
+  color     String   @db.VarChar(7)
+  isSystem  Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@unique([userId, name])
+}
+
+model Task {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  categoryId Int
+  text       String    @db.VarChar(200)
+  priority   Int       @default(0)
+  done       Boolean   @default(false)
+  isPinned   Boolean   @default(false)
+  followUp   String?   @db.VarChar(200)
+  dueDate    DateTime?
+  sortOrder  Int       @default(0)
+  deletedAt         DateTime?  // 软删除：非 null 表示已移入回收箱
+  permanentlyDeletedAt DateTime?  // 永久删除：非 null 表示已从回收箱清除（数据仍保留）
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subtasks  Subtask[]
+}
+
+model Subtask {
+  id        Int       @id @default(autoincrement())
+  taskId    Int
+  text      String    @db.VarChar(200)
+  done      Boolean   @default(false)
+  sortOrder Int       @default(0)
+  deletedAt DateTime?  // 软删除：非 null 表示已删除
+  createdAt DateTime  @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model Quote {
+  id        Int      @id @default(autoincrement())
+  text      String   @db.VarChar(500)
+  author    String   @default("") @db.VarChar(100)
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AppConfig {
+  key   String @id @db.VarChar(50)
+  value String @db.VarChar(100)
+}
+
+model Captcha {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique @db.VarChar(36)
+  text      String   @db.VarChar(10)  // 验证码答案
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([token])
+  @@index([expiresAt])
+}
